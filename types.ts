@@ -5,6 +5,7 @@ import React from 'react';
 export interface Project {
   id: string;
   title: string;
+  role: string;
   description: string;
   image: string;
   tags: string[];

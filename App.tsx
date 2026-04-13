@@ -90,7 +90,7 @@ const App: React.FC = () => {
             </a>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto pt-6 mt-6 border-t border-slate-800 text-center text-slate-500 text-xs">
+        <div className="max-w-7xl mx-auto pt-6 mt-6 border-t border-slate-800 text-center text-slate-400 text-sm">
           © {new Date().getFullYear()} Shinta Arafah Hidayanti. All rights reserved.
         </div>
       </footer>

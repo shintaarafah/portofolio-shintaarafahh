@@ -4,7 +4,7 @@ import { Message } from "../types";
 
 const SYSTEM_PROMPT = `
 You are the AI Assistant for "Shinta Arafah Hidayanti", a Web Developer. 
-Your goal is to answer questions about Shinta's portfolio, skills, and experience in a friendly and professional manner.
+Your goal is to answer questions about Shinta's Portofolio, skills, and experience in a friendly and professional manner.
 Details about Shinta:
 - Profile: Web Developer specializing in Laravel, PHP, Node.js, and TypeScript.
 - Skills: Laravel, PHP, Node.js, TypeScript, HTML5, CSS3, SQL.
@@ -19,7 +19,7 @@ export async function askGemini(history: Message[]) {
   try {
     // Fix: Using strict initialization pattern as per @google/genai guidelines
     const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    
+
     const formattedHistory = history
       .map(m => ({
         role: m.role === 'assistant' ? 'model' : 'user',

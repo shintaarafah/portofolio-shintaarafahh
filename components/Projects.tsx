@@ -1,66 +1,126 @@
 
-import React from 'react';
-import { PROJECTS } from './constants';
+import React, { useState } from 'react';
+import { PROJECTS, DESIGN_PROJECTS } from './constants';
 
 export const Projects: React.FC = () => {
+  const [activeCategory, setActiveCategory] = useState<'application' | 'design'>('application');
+  const currentProjects = activeCategory === 'application' ? PROJECTS : DESIGN_PROJECTS;
+
   return (
     <section id="projects" className="pt-12 pb-8 px-6 lg:px-12 bg-white">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <span className="text-brand-orange font-bold uppercase tracking-widest text-xs border-b-2 border-brand-orange pb-1">Portfolio</span>
+            <span className="text-brand-orange font-bold uppercase tracking-widest text-xs border-b-2 border-brand-orange pb-1">Portofolio</span>
             <h2 className="text-4xl font-extrabold text-slate-900 mt-4">All My Projects</h2>
           </div>
-        
+          <div className="flex items-center gap-2 bg-slate-100 rounded-full p-1 self-start md:self-auto">
+            <button
+              type="button"
+              onClick={() => setActiveCategory('application')}
+              className={`px-4 py-1.5 text-xs md:text-sm font-semibold rounded-full transition-all ${activeCategory === 'application'
+                ? 'bg-brand-orange text-white shadow-sm'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
+            >
+              Application
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('design')}
+              className={`px-4 py-1.5 text-xs md:text-sm font-semibold rounded-full transition-all ${activeCategory === 'design'
+                ? 'bg-brand-orange text-white shadow-sm'
+                : 'text-slate-500 hover:text-slate-800'
+                }`}
+            >
+              Design Graphic
+            </button>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-10">
-          {PROJECTS.map((project, index) => (
-            <div
-              key={project.id}
-              className="group flex flex-col bg-white rounded-[2.5rem] overflow-hidden hover:shadow-2xl transition-all duration-500 border border-slate-100"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {currentProjects.length === 0 && (
+            <div className="col-span-full flex items-center justify-center py-16">
+              <div className="text-center max-w-md">
+                <p className="text-sm font-semibold text-brand-orange mb-2">Coming Soon</p>
+                <p className="text-slate-500 text-xs md:text-sm">
+                  Belum ada project untuk kategori ini. Nantinya, karya design grafis akan ditampilkan dengan layout yang sama seperti aplikasi.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {currentProjects.map((project) => {
+            const visibleTags = project.tags.slice(0, 3);
+            const extraCount = project.tags.length - visibleTags.length;
+
+            return (
+              <div
+                key={project.id}
+                className="group relative rounded-[2.5rem] overflow-hidden hover:shadow-2xl transition-all duration-500 border border-slate-100 bg-slate-900/90 aspect-[4/3]"
+              >
+                {/* Background image */}
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-brand-orange/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-8">
-                  <div className="flex gap-4">
-                    <a href={project.link} className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-orange hover:scale-110 transition-transform">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    </a>
+
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-slate-900/50 group-hover:bg-slate-900/60 transition-colors duration-500" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-900/85 via-slate-900/40 to-transparent pointer-events-none" />
+
+                {/* Content */}
+                <div className="relative h-full flex flex-col p-6 md:p-7 lg:p-8 text-white">
+                  {/* Tags at the very top (only for Application projects) */}
+                  {activeCategory === 'application' && (
+                    <div className="flex items-start justify-start gap-3 mb-3">
+                      <div className="flex flex-wrap gap-2 max-w-full">
+                        {visibleTags.map(tag => (
+                          <span
+                            key={tag}
+                            className="px-3 py-1 bg-white/10 text-[10px] font-semibold rounded-full uppercase tracking-wider backdrop-blur-sm"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {extraCount > 0 && (
+                          <span className="px-3 py-1 bg-white/10 text-[10px] font-semibold rounded-full uppercase tracking-wider backdrop-blur-sm">
+                            +{extraCount}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Title, role, description (top of remaining space) + button pinned at bottom */}
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div className="space-y-1.5 md:space-y-2 max-w-full pr-2">
+                      <h4 className="text-[19px] md:text-xl font-bold leading-tight">
+                        {project.title}
+                      </h4>
+                      {/* Application: role; Design: year */}
+                      <p className="text-[11px] md:text-xs text-white font-semibold">
+                        {activeCategory === 'application' ? project.role : project.role}
+                      </p>
+                      <p
+                        className="text-[9px] md:text-[10px] text-slate-100/90 leading-relaxed max-h-16 overflow-hidden"
+                        style={{ textAlign: 'justify' }}
+                      >
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 flex justify-end">
+                      <button className="inline-flex items-center px-4 py-2 bg-white/90 text-brand-orange rounded-full text-xs md:text-sm font-bold hover:bg-white transition-colors">
+                        View More
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              <div className="p-10 flex flex-col flex-grow">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1 bg-primary-50 text-brand-orange text-[10px] font-bold rounded-full uppercase tracking-wider">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h4 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-orange transition-colors">
-                  {project.title}
-                </h4>
-                <p
-                  className="text-slate-500 text-sm leading-relaxed mb-6"
-                  style={{ textAlign: 'justify' }}
-                >
-                  {project.description}
-                </p>
-                <div className="mt-auto pt-6 border-t border-slate-50">
-                  <button className="text-brand-orange font-bold text-sm flex items-center gap-2 group/btn">
-                    Lihat Detail
-                    <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

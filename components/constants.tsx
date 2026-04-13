@@ -3,7 +3,7 @@ import React from 'react';
 import { Project, Experience, Skill, NavItem } from '../types';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Beranda', href: '#' },
+  { label: 'Home', href: '#' },
   { label: 'Profil', href: '#about' },
   { label: 'Proyek', href: '#projects' },
   { label: 'Keahlian', href: '#languages' },
@@ -15,25 +15,92 @@ export const PROJECTS: Project[] = [
   {
     id: '1',
     title: 'Billion',
-    description: 'Aplikasi backend kompleks menggunakan Laravel 11 untuk manajemen inventaris dan laporan keuangan real-time.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800',
-    tags: ['Laravel', 'PostgreSQL', 'HTML'],
+    role: 'Full-stack Web Developer (2026)',
+    description: 'Billion is an integrated billing and transaction management system connected with SAP, supporting Shipment, Purchase Orders (PO), and Goods Receipt (GR) processes to ensure accurate and efficient transactions.',
+    image: '/assets/Billion-Dashboard.png',
+    tags: ['Angular', 'TypeScript', 'Node.js', 'Prisma'],
     link: '#',
   },
   {
     id: '2',
     title: 'Digital Lending',
-    description: 'Membangun arsitektur API yang aman dan efisien menggunakan Node.js dan TypeScript untuk platform ed-tech.',
-    image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=800',
-    tags: ['Node.js', 'TypeScript', 'Redis'],
+    role: 'Full-stack Web Developer (2024)',
+    description: 'A digital lending website for Bank DKI, designed with a simple and user-friendly interface to support easy credit application processes for both internal staff and the public.',
+    image: '/assets/Digilend.jpg',
+    tags: ['Laravel', 'My SQL', 'HTML', 'CSS', 'JavaScript', 'Bootstrap'],
     link: '#',
   },
   {
     id: '3',
     title: 'SNI Awards',
-    description: 'Pengembangan fitur core shopping cart dan checkout yang scalable menggunakan PHP murni dan optimasi SQL.',
-    image: 'https://images.unsplash.com/photo-1551288049-bbbda5366392?auto=format&fit=crop&q=80&w=800',
-    tags: ['PHP', 'SQL', 'HTML'],
+    role: 'UI/UX Designer (2024)',
+    description:
+      'A website for recording and registering organizations that use SNI products at the Badan Standardisasi Nasional.',
+    image: '/assets/SNI-Award.jpg',
+    tags: ['Figma', 'Wireframe', 'Prototype', 'Design System'],
+    link: '#',
+  },
+];
+
+// Category for graphic design / UI work
+export const DESIGN_PROJECTS: Project[] = [
+  {
+    id: 'dg-1',
+    title: 'E-Book Bumiharjo',
+    role: '2022',
+    description:
+      'An e-book for Bumiharjo Tourism that highlights the village’s natural beauty and cultural potential as a medium for promotion and branding.',
+    image: '/assets/Ebook.jpg',
+    tags: ['Adobe Illustrator', 'Typography', 'Layout Design'],
+    link: '#',
+  },
+  {
+    id: 'dg-2',
+    title: 'Wanurejo Logo',
+    role: '2022',
+    description:
+      'The Bumiharjo Village logo incorporates pottery as a local craft, combined with traditional art elements, representing creativity, culture, and artistic heritage.',
+    image: '/assets/logo-wanurejo.jpg',
+    tags: ['Dashboard UI', 'Figma', 'Responsive Web'],
+    link: '#',
+  },
+  {
+    id: 'dg-3',
+    title: 'Madiun Logo',
+    role: '2023',
+    description:
+      'Designed for Madiun City’s 105th anniversary, this logo highlights pencak silat as a symbol of change, unity, and cultural strength.',
+    image: '/assets/logo-madiun.jpg',
+    tags: ['Wireframe', 'Prototype', 'User Flow'],
+    link: '#',
+  },
+  {
+    id: 'dg-4',
+    title: 'Attention 4.0 Logo',
+    role: '2022',
+    description:
+      'The ATTENTION IKAMASI logo reflects Sukabumi’s identity, symbolizing the spirit, intellect, and unity of IPB students.', image: '/assets/logo-attention.jpg',
+    tags: ['Branding', 'Visual Hierarchy', 'Landing Page'],
+    link: '#',
+  },
+  {
+    id: 'dg-5',
+    title: 'Agriverse Logo',
+    role: '2023',
+    description:
+      'An innovative logo design for the Agriverse hydroponic website.',
+    image: '/assets/logo-agriverse.jpg',
+    tags: ['UI Layout', 'Component Design', 'Design System'],
+    link: '#',
+  },
+  {
+    id: 'dg-6',
+    title: 'Brievenbus Logo',
+    role: '2023',
+    description:
+      'Basketball club logo project',
+    image: '/assets/logo-brievenbus.jpg',
+    tags: ['Poster Design', 'Color Grading', 'Composition'],
     link: '#',
   },
 ];
@@ -116,6 +183,10 @@ export const LANGUAGES = [
   { name: 'PHP', icon: '/assets/php.png', level: 'Expert' },
   { name: 'HTML5', icon: 'https://cdn.worldvectorlogo.com/logos/html-1.svg', level: 'Expert' },
   { name: 'Node.js', icon: 'https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg', level: 'Advanced' },
+  { name: 'Angular', icon: 'https://cdn.worldvectorlogo.com/logos/angular-icon-1.svg', level: 'Intermediate' },
+  { name: 'Bootstrap', icon: 'https://cdn.worldvectorlogo.com/logos/bootstrap-5-1.svg', level: 'Advanced' },
+  { name: 'Prisma ORM', icon: 'https://cdn.worldvectorlogo.com/logos/prisma-3.svg', level: 'Intermediate' },
+  { name: 'MySQL', icon: '/assets/mysql.png', level: 'Advanced' },
 ];
 
 // Fix: Add HARD_SKILLS to resolve error in Skills.tsx

@@ -51,18 +51,12 @@ export const Hero: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <a href="#projects" className="bg-brand-orange text-white px-8 py-4 rounded-full font-bold hover:bg-orange-600 transition-all shadow-lg shadow-orange-200 active:scale-95 block text-center">
-              View my project
-            </a>
-            {/* <a
-              href="https://github.com/shintaarafah"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-4 rounded-full font-bold flex items-center gap-2 border-2 border-slate-100 transition-all hover:scale-110 active:scale-95 group relative overflow-hidden hover:border-slate-900/10 hover:shadow-lg hover:shadow-slate-200"
+            <a
+              href="#contact"
+              className="bg-brand-orange text-white px-8 py-4 rounded-full font-bold hover:bg-orange-600 transition-all shadow-lg shadow-orange-200 active:scale-95 block text-center"
             >
-              <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: 'linear-gradient(135deg, rgba(36, 41, 46, 0.1) 0%, rgba(255, 255, 255, 0) 100%)' }}></span>
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" className="w-5 h-5 relative z-10 transition-transform duration-300 group-hover:rotate-12" />
-            </a> */}
+              Contact Me
+            </a>
             <a
               href="https://www.linkedin.com/in/shintaarafahh"
               target="_blank"
@@ -126,7 +120,7 @@ export const Hero: React.FC = () => {
               delay="0.6s"
             />
             <FloatingIcon
-              src="https://cdn.worldvectorlogo.com/logos/php-1.svg"
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
               className="-bottom-4 right-10"
               delay="1.8s"
             />
@@ -134,6 +128,11 @@ export const Hero: React.FC = () => {
               src="https://cdn.worldvectorlogo.com/logos/html-1.svg"
               className="top-1/4 -right-8"
               delay="2.2s"
+            />
+            <FloatingIcon
+              src="https://cdn.simpleicons.org/notion/000000"
+              className="bottom-1/4 right-1"
+              delay="2.8s"
             />
           </div>
         </div>
