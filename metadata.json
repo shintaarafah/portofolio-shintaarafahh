@@ -1,0 +1,9 @@
+
+{
+  "name": "Shinta Arafah Portfolio",
+  "description": "Portofolio profesional Shinta Arafah Hidayanti - Web Developer spesialis Laravel, Node.js, dan TypeScript dengan desain Zoomy yang modern.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
