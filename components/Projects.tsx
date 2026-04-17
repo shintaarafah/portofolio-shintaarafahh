@@ -1,10 +1,28 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PROJECTS, DESIGN_PROJECTS } from './constants';
 
 export const Projects: React.FC = () => {
+  const ITEMS_PER_PAGE = 6;
   const [activeCategory, setActiveCategory] = useState<'application' | 'design'>('application');
+  const [currentPage, setCurrentPage] = useState(0);
   const currentProjects = activeCategory === 'application' ? PROJECTS : DESIGN_PROJECTS;
+  const totalPages = Math.max(1, Math.ceil(currentProjects.length / ITEMS_PER_PAGE));
+  const page = Math.min(currentPage, totalPages - 1);
+  const pagedProjects = currentProjects.slice(
+    page * ITEMS_PER_PAGE,
+    page * ITEMS_PER_PAGE + ITEMS_PER_PAGE
+  );
+
+  useEffect(() => {
+    setCurrentPage(0);
+  }, [activeCategory]);
+
+  useEffect(() => {
+    if (currentPage > totalPages - 1) {
+      setCurrentPage(totalPages - 1);
+    }
+  }, [currentPage, totalPages]);
 
   return (
     <section id="projects" className="pt-12 pb-8 px-6 lg:px-12 bg-white">
@@ -17,7 +35,10 @@ export const Projects: React.FC = () => {
           <div className="flex items-center gap-2 bg-slate-100 rounded-full p-1 self-start md:self-auto">
             <button
               type="button"
-              onClick={() => setActiveCategory('application')}
+              onClick={() => {
+                setActiveCategory('application');
+                setCurrentPage(0);
+              }}
               className={`px-4 py-1.5 text-xs md:text-sm font-semibold rounded-full transition-all ${activeCategory === 'application'
                 ? 'bg-brand-orange text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
@@ -27,7 +48,10 @@ export const Projects: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveCategory('design')}
+              onClick={() => {
+                setActiveCategory('design');
+                setCurrentPage(0);
+              }}
               className={`px-4 py-1.5 text-xs md:text-sm font-semibold rounded-full transition-all ${activeCategory === 'design'
                 ? 'bg-brand-orange text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
@@ -37,6 +61,30 @@ export const Projects: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {currentProjects.length > ITEMS_PER_PAGE && (
+          <div className="flex items-center justify-end gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 0))}
+              disabled={page === 0}
+              className="px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors"
+            >
+              Prev
+            </button>
+            <span className="text-xs text-slate-500 font-semibold">
+              {page + 1} / {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages - 1))}
+              disabled={page >= totalPages - 1}
+              className="px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors"
+            >
+              Next
+            </button>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {currentProjects.length === 0 && (
@@ -50,7 +98,7 @@ export const Projects: React.FC = () => {
             </div>
           )}
 
-          {currentProjects.map((project) => {
+          {pagedProjects.map((project) => {
             const visibleTags = project.tags.slice(0, 3);
             const extraCount = project.tags.length - visibleTags.length;
 

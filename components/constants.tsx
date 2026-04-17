@@ -40,11 +40,52 @@ export const PROJECTS: Project[] = [
     tags: ['Figma', 'Wireframe', 'Prototype', 'Design System'],
     link: '#',
   },
+    {
+    id: '5',
+    title: 'Dysass App Interface',
+    role: 'UI/UX Designer (2023)',
+    description:
+      'This project is an innovation aimed at supporting individuals with dyslexia. The mobile application, Dysass, acts as a virtual assistant to screen for potential dyslexia and provide intelligent guidance for those identified with the condition.',
+    image: '/assets/Dysass.jpg',
+    tags: ['Figma', 'Wireframe', 'Prototype', 'Design System'],
+    link: '#',
+  },
+  {
+    id: '4',
+    title: 'Agriverse',
+    role: 'UI/UX Designer (2023)',
+    description:
+      'Agriverse is a website that supports food security through hydroponic farming solutions. It offers educational content and essential tools for hydroponic cultivation. The platform promotes eco-friendly practices.',
+    image: '/assets/agriverse.jpg',
+    tags: [ 'Website', 'Prototype', 'Analyst', 'Responsive Web', 'Landing Page & Admin'],
+    link: '#',
+  },
+
+  {
+    id: '6',
+    title: 'GSI Rec',
+    role: 'UI/UX Designer (2022)',
+    description:
+      'GSI REC is a digital recruitment system for PT Glostar Indonesia in Sukabumi. It replaces manual hiring processes by providing a more transparent, secure, and efficient solution.',
+    image: '/assets/GSIRec.jpg',
+    tags: [ 'User Journey', 'App UI Design', 'Analyst'],
+    link: '#',
+  },
 ];
 
 // Category for graphic design / UI work
 export const DESIGN_PROJECTS: Project[] = [
-  {
+  //   {
+  //   id: 'dg-7',
+  //   title: 'E-Book Bumiharjo',
+  //   role: '2022',
+  //   description:
+  //     'An e-book for Bumiharjo Tourism that highlights the village’s natural beauty and cultural potential as a medium for promotion and branding.',
+  //   image: '/assets/Ebook.jpg',
+  //   tags: ['Adobe Illustrator', 'Typography', 'Layout Design'],
+  //   link: '#',
+  // },
+   {
     id: 'dg-1',
     title: 'E-Book Bumiharjo',
     role: '2022',
@@ -54,6 +95,7 @@ export const DESIGN_PROJECTS: Project[] = [
     tags: ['Adobe Illustrator', 'Typography', 'Layout Design'],
     link: '#',
   },
+ 
   {
     id: 'dg-2',
     title: 'Wanurejo Logo',
